@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Temu — Data Entry Specialist (Portfolio)</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+  /* ============================
+     Global / Reset
+     ============================ */
+  :root{
+    --accent: #00ff88;
+    --accent-2: #00c985;
+    --glass: rgba(255,255,255,0.04);
+    --muted: rgba(255,255,255,0.6);
+    --card: rgba(255,255,255,0.03);
+    --maxWidth: 1150px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:#000;
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+    overflow-y:scroll;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+/* ============================
+   Page container
+   ============================ */
+.container{
+  max-width:var(--maxWidth);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ============================
+   Header + 3-dot menu
+   ============================ */
+header.site-header{
+  position:fixed;
+  top:16px;
+  left:0;
+  right:0;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 24px;
+  pointer-events:none; /* allow clicks only on visible elements inside */
+}
+.header-inner{
+  width:100%;
+  max-width:var(--maxWidth);
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:all;
+}
+
+/* Logo */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo .mark{
+  width:46px;height:46px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 30px rgba(0,200,120,0.12), 0 2px 6px rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:#001;
+  font-size:18px;
+}
+.logo .name{font-weight:700;font-size:18px;letter-spacing:0.4px}
+
+/* three dot menu (top-right) */
+.menu-wrap{position:relative;display:flex;align-items:center;gap:12px}
+.menu-button{
+  width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.menu-button:hover{transform:translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.7);}
+
+/* dropdown nav for 3-dot */
+.menu-dropdown{
+  position:absolute;
+  right:0;
+  top:64px;
+  width:200px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.7);
+  display:none;
+  transform-origin:top right;
+  border:1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+}
+.menu-dropdown.show{display:block; animation:menuIn .18s ease;}
+@keyframes menuIn{from{opacity:0; transform: scale(.95)} to{opacity:1; transform: scale(1)}}
+.menu-dropdown a{
+  display:block;padding:10px 12px;border-radius:8px;color:var(--muted);font-weight:600;
+}
+.menu-dropdown a:hover{background:rgba(255,255,255,0.03);color:#fff}
+
+/* ============================
+   Full-screen hero (Netflix-like)
+   ============================ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:0;
+  overflow:hidden;
+}
+
+/* background image - replace with your netflix-like image in images/netflix-bg.jpg */
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.03), transparent 15%),
+    linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.7)),
+    url('images/netflix-bg.jpg'); /* -> put your image in images/netflix-bg.jpg or change path */
+  background-size:cover;
+  background-position:center;
+  filter:contrast(1.05) brightness(.55);
+  z-index:0;
+}
+
+/* animated subtle noise layer */
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  mix-blend-mode:overlay;
+  z-index:1;
+  animation:slowPulse 12s linear infinite;
+}
+@keyframes slowPulse{0%{opacity:.6}50%{opacity:.95}100%{opacity:.6}}
+
+/* hero content card */
+.hero-card{
+  position:relative; z-index:2; max-width:1100px; width:100%;
+  margin:72px 20px; padding:48px; border-radius:18px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35));
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  display:flex; gap:36px; align-items:center; justify-content:space-between;
+  flex-wrap:wrap;
+}
+.hero-left{flex:1; min-width:280px}
+.hero-right{width:320px; min-width:260px}
+
+/* headline */
+.hero h1{
+  font-size:40px; line-height:1.02; color: #ffffff; margin-bottom:14px; letter-spacing:-0.5px;
+  text-shadow: 0 8px 40px rgba(0,0,0,0.7);
+}
+.hero .sub{
+  color:var(--muted); margin-bottom:20px; font-size:16px;
+  max-width:640px;
+}
+
+/* typed effect element (we'll animate via JS) */
+.typing{
+  display:inline-block; color:var(--accent); font-weight:700; letter-spacing:0.3px;
+  border-right:2px solid rgba(255,255,255,0.12); padding-right:6px; margin-left:6px;
+}
+
+/* CTA button group */
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; gap:10px; padding:12px 20px; border-radius:50px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#001; font-weight:800;
+  box-shadow: 0 10px 30px rgba(0,200,120,0.12);
+  border:none; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn.secondary{
+  background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.06); font-weight:700;
+}
+.btn:hover{transform:translateY(-4px); box-shadow: 0 18px 40px rgba(0,200,120,0.12)}
+
+
+.aa{
+  display:inline-flex; align-items:center; gap:10px; padding:12px 20px; border-radius:50px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#001; font-weight:800;
+  box-shadow: 0 10px 30px rgba(0,200,120,0.12);
+  border:none; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease;
+  /* margin-left: 230px; */
+
+  
+  
+}
+.aa.secondary{
+  background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.06); font-weight:700;
+}
+.aa:hover{transform:translateY(-4px); box-shadow: 0 18px 40px rgba(0,200,120,0.12)}
+
+
+
+/* small features list */
+.features{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+.feature-pill{
+  padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;background:rgba(255,255,255,0.02);
+  color:var(--muted); border:1px solid rgba(255,255,255,0.02)
+}
+
+/* hero right card preview (profile + quick stats) */
+.profile-card{
+  padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+}
+.profile-photo{
+  width:78px;height:78px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,0.04);
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* quick stats */
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{flex:1;text-align:center;padding:8px 6px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.stat strong{display:block;font-size:18px;color:var(--accent); font-weight:800}
+.stat small{display:block;color:var(--muted);font-size:12px}
+
+/* ============================
+   Page Sections (single page) 
+   Each section uses an id for scroll targets
+   ============================ */
+section { padding:80px 0; position:relative; }
+.section-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px; padding:28px; border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* About section - no green background per request */
+#about .about-grid{display:grid; grid-template-columns: 360px 1fr; gap:28px; align-items:center}
+.about-image{width:100%;border-radius:12px;overflow:hidden}
+.about-text h2{font-size:28px;color:#fff;margin-bottom:12px}
+.about-text p{color:var(--muted);line-height:1.6}
+
+/* Skills */
+#skills .skill-list{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.skill{
+  width:260px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+}
+.skill h3{font-size:16px;color:var(--muted);margin-bottom:10px}
+.skill-bar{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));height:14px;border-radius:999px;overflow:hidden}
+.skill-progress{
+  width:0%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border-radius:999px; box-shadow: 0 8px 30px rgba(0,200,120,0.12);
+  transition: width 1.6s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Works / Portfolio */
+#works .works-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:18px}
+.project{
+  border-radius:14px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03); cursor:pointer; transition:transform .25s ease, box-shadow .25s ease;
+}
+.project img{width:100%;height:160px;object-fit:cover}
+.project .p-body{padding:14px}
+.project h4{font-size:16px;color:#fff;margin-bottom:8px}
+.project p{font-size:13px;color:var(--muted)}
+.project:hover{transform:translateY(-8px); box-shadow:0 18px 50px rgba(0,200,120,0.12)}
+
+/* Contact (one page) - premium form */
+#contact .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.contact-form{display:flex;flex-direction:column;gap:12px}
+.field{position:relative}
+.field input,.field textarea{
+  width:100%;padding:14px;border-radius:12px;border:none;background:rgba(255,255,255,0.03);color:#fff;
+  outline:none;font-size:15px;resize:vertical;
+  transition:box-shadow .18s ease, transform .18s ease;
+}
+.field label{
+  position:absolute;left:14px;top:14px;color:var(--muted);font-weight:600;pointer-events:none;
+  transition:transform .18s ease, font-size .18s ease, top .18s ease;
+  background:transparent;padding:0 6px;
+}
+.field input:focus, .field textarea:focus{box-shadow:0 10px 30px rgba(0,200,120,0.06); transform:translateY(-1px)}
+.field input:focus + label, .field textarea:focus + label,
+.field input:not(:placeholder-shown) + label, .field textarea:not(:placeholder-shown) + label {
+  transform:translateY(-26px); font-size:12px; color:var(--accent);
+  top:10px; background:rgba(0,0,0,0.55); border-radius:6px;
+}
+.send-btn{
+  padding:12px 18px;border-radius:999px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#001;font-weight:800;cursor:pointer;margin-top:6px;box-shadow:0 14px 40px rgba(0,200,120,0.12);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.send-btn:hover{transform:translateY(-5px); box-shadow:0 28px 60px rgba(0,200,120,0.14)}
+
+/* contact info card */
+.info-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.info-card h3{color:#fff;margin-bottom:10px}
+.info-card p{color:var(--muted);margin-bottom:8px}
+.socials{display:flex;gap:8px;margin-top:12px}
+.socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.socials a:hover{background:rgba(255,255,255,0.03);color:#fff;transform:translateY(-3px)}
+
+/* success toast */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:40px;z-index:1200;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001;font-weight:800;display:none;
+  box-shadow:0 18px 50px rgba(0,200,120,0.12)
+}
+
+/* small helpers & responsive */
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-title h2{font-size:22px;color:var(--accent);font-weight:800}
+.lead{color:var(--muted);max-width:900px}
+
+/* media queries */
+@media(max-width:980px){
+  .hero-card{padding:26px;flex-direction:column-reverse}
+  .hero-right{width:100%}
+  #about .about-grid{grid-template-columns:1fr}
+  #contact .contact-grid{grid-template-columns:1fr}
+  .menu-dropdown{right:12px}
+}
+@media(max-width:560px){
+  .logo .name{display:none}
+  .hero h1{font-size:28px}
+  .hero .sub{font-size:14px}
+  .profile-photo{width:64px;height:64px}
+  .project img{height:140px}
+}
+
+
+.aa{gap:8px;margin-top:12px;}
+.aa a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);}
+.aa a:hover{background:rgba(255,255,255,0.03);color:#fff;transform:translateY(-3px)}
+
+.qqq{
+    font-size: 15px;
+    color: red;  
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" aria-label="Site header">
+    <div class="header-inner container">
+      <div class="logo" aria-hidden="false">
+        <div class="mark">T</div>
+        <div class="name">Temu</div>
+      </div>
+
+      <!-- three-dot menu -->
+      <div class="menu-wrap" aria-haspopup="true">
+        <button class="menu-button" id="menuToggle" aria-label="Open menu">⋯</button>
+
+        <!-- Dropdown nav that appears on click -->
+        <nav class="menu-dropdown" id="menuDropdown" aria-label="Main navigation">
+          <a href="#home" data-scroll>Home</a>
+          <a href="#about" data-scroll>About</a>
+          <a href="#skills" data-scroll>Skills</a>
+          <a href="#works" data-scroll>Works</a>
+          <a href="#contact" data-scroll>Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <main id="home" class="hero" role="main" aria-labelledby="home-title">
+    <div class="hero-card container">
+      <div class="hero-left">
+        <h1 id="home-title">Hi — I’m Temu<span class="typing" id="typing">Professional Data Entry Specialist and Website Developer</span></h1>
+        <p class="sub">Fast, accurate, and reliable data entry. Excel, Google Sheets, data cleaning, online research — delivered on time for Fiverr clients worldwide.</p>
+
+        <div class="cta-row">
+          <button class="btn" data-scroll-to="#contact">Hire Me</button>
+          
+          <a class="btn secondary" href="#works" data-scroll>See My Works</a> 
+        <a href="https://www.fiverr.com/s/2KqPRV4" target="_blank" rel="noopener" class="btn">My Fiverr Account</a>
+        
+        </div>
+          
+          
+
+        <div class="features" aria-hidden="false">
+          <div class="feature-pill">Fast delivery</div>
+          <div class="feature-pill">100% accuracy</div>
+          <div class="feature-pill">24/7 support</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="profile-photo">
+              <!-- Replace with your photo path -->
+              <img src="profile.jpg" alt="Temu photo" style="width:100%;height:100%;object-fit:cover">
+            </div>
+            <div>
+              <div style="font-weight:800;color:#fff">Temu</div>
+              <div style="font-size:13px;color:var(--muted)">Data Entry Specialist</div>
+            </div>
+          </div>
+
+          <div class="stats" style="margin-top:16px">
+            <div class="stat"><strong>120+</strong><small>Projects</small></div>
+            <div class="stat"><strong>99%</strong><small>Positive</small></div>
+            <div class="stat"><strong>24h</strong><small>Avg Reply</small></div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="section-card" style="padding:14px;margin-top:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="color:var(--muted)"><strong>Skills</strong></div>
+            <div style="color:var(--muted);font-size:13px">Pro level</div>
+          </div>
+
+          <!-- small inline skill bars -->
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Data Entry</span><span style="color:var(--accent);font-weight:800">100%</span></div>
+            <div style="height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden">
+              <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>PDF/WORD/EXCEL/IMAGE</span><span style="color:var(--accent);font-weight:800">100%</span></div>
+            <div style="height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden">
+              <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
+            </div>
+
+                        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Google Sheet/Google Docs</span><span style="color:var(--accent);font-weight:800">100%</span></div>
+            <div style="height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden">
+              <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
+            </div>
+
+                        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Website Development</span><span style="color:var(--accent);font-weight:800">100%</span></div>
+            <div style="height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden">
+              <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-card">
+        <div class="section-title">
+          <h2 id="about-title">About Me</h2>
+        </div>
+
+        <div class="about-grid" style="margin-top:8px">
+          <div class="about-image">
+            <!-- Replace with your own profile image -->
+            <img src="profile-big.jpg" alt="Temu big photo" style="width:100%;height:100%;object-fit:cover">
+          </div>
+
+          <div class="about-text">
+            <h2>I'm Temu — meticulous, fast, and reliable.</h2>
+            <p class="lead">I specialize in accurate data entry, data cleaning, online research, spreadsheet automation, and Website Development. I’ve completed dozens of projects for Fiverr clients — converting messy data into clean, usable spreadsheets, validating records, and preparing reports. I focus on speed without sacrificing accuracy.</p>
+
+            <ul style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+              <li style="list-style:none;background:var(--card);padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:700">Excel / Google Sheets</li>
+              <li style="list-style:none;background:var(--card);padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:700">Data Cleaning</li>
+              <li style="list-style:none;background:var(--card);padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:700">Typing & Transcription</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-title" style="padding-top:18px">
+    <div class="container">
+      <div class="section-card">
+        <div class="section-title">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+
+        <p class="lead">All skills are shown at full proficiency — 100%.</p>
+
+        <div class="skill-list" style="margin-top:20px">
+          <!-- Skill 1 -->
+          <div class="skill">
+            <h3>Data Entry</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="skill">
+            <h3>Data Cleaning</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="skill">
+            <h3>Web Research</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="skill">
+            <h3>Fiverr Projects</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="skill">
+            <h3>Copy Paste</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 6 -->
+          <div class="skill">
+            <h3>Typing Speed</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+          <!-- Skill 7 -->
+          <div class="skill">
+            <h3>PDF/WORD/EXCEL/IMAGE</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+           <!-- Skill 8 -->
+          <div class="skill">
+            <h3>Website development <br> Using Laravel</h3>
+            <div class="skill-bar" aria-hidden="true">
+              <div class="skill-progress" data-val="100"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS / PORTFOLIO -->
+  <section id="works" aria-labelledby="works-title">
+    <div class="container">
+      <div class="section-card">
+        <div class="section-title">
+          <h2 id="works-title">My Works</h2>
+        </div>
+
+        <div class="works-grid" style="margin-top:16px">
+          <!-- Project 1 -->
+          <div class="project">
+            <img src="work1.png" alt="Project 1">
+            <div class="p-body">
+              <h4>Data Entry</h4>
+              <p>I enter the data from image to excel file.</p>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project">
+            <img src="work2.png" alt="Project 2">
+            <div class="p-body">
+              <h4>Data Entry</h4>
+              <p>I enter the data from image to excel file.</p>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project">
+            <img src="work3.png" alt="Project 3">
+            <div class="p-body">
+              <h4>Data Entry</h4>
+              <p>I enter the data from web to excel file.</p>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project">
+            <img src="work4.png" alt="Project 4">
+            <div class="p-body">
+              <h4>PDF coversion</h4>
+              <p>i rewrite the image and after that i convert to pdf.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-card">
+        <div class="section-title">
+          <h2 id="contact-title">Contact</h2>
+        </div>
+
+        <div class="contact-grid" style="margin-top:14px">
+          <!-- Form -->
+          <form class="contact-form" id="contactForm" onsubmit="return handleSend(event)">
+            <div style="display:flex;gap:12px">
+              <div style="flex:1" class="field">
+                <input type="text" id="name" name="name" placeholder=" " required>
+                <label for="name">Your name</label>
+              </div>
+              <div style="width:220px" class="field">
+                <input type="email" id="email" name="email" placeholder=" " required>
+                <label for="email">Email</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <textarea id="message" name="message" rows="6" placeholder=" " required></textarea>
+              <label for="message">How can I help you? (brief)</label>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center">
+              <button class="send-btn" type="submit">Send Message</button>
+
+              <!-- quick contact alternative -->
+              <a class="btn secondary" href="mailto:temuclassic986@gmail.com" id="mailtoLink">Send from Email</a>
+            </div>
+
+<div id="formNote" style="margin-top:10px;color:var(--muted);font-size:13px">
+              <p class="qqq">PLEASE CONTACT ME ONLY ON FIVERR FOR FAST AND ACCURATE WORKS</p> &nbsp;
+             <a href="https://www.fiverr.com/s/2KqPRV4" target="_blank" rel="noopener" class="aa">Click Me To Go To My Fiverr Account , Trust Me You Will Be More Satisfied</a>
+            </div>
+
+          </form>
+
+          <!-- Contact info card -->
+          <div class="info-card">
+            <h3>Contact Info</h3>
+            <p><strong>Address:</strong> Addis Ababa, Ethiopia</p>
+            <p><strong>Email:</strong> <a href="mailto:temuclassic986@gmail.com">temuclassic986@gmail.com</a></p>
+            <p><strong>Available on:</strong> Fiverr • Telegram • LinkedIn</p>
+
+            <div class="socials" style="margin-top:12px">
+              <a href="https://www.fiverr.com/s/2KqPRV4" target="_blank" rel="noopener">Fiverr</a>
+              <a href="https://t.me/abu_orthodox" target="_blank" rel="noopener">Telegram</a>
+              <a href="https://linkedin.com/in/temuclassic986@gmail.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast (success) -->
+  <div class="toast" id="toast">Message ready to send — opening email client...</div>
+
+  <!-- ============================
+       JavaScript (UI, interactions)
+       ============================ -->
+  <script>
+  // Smooth scroll handler for links with data-scroll or data-scroll-to
+  (function(){
+    function smoothScrollTo(el, offset = 24){
+      const top = el.getBoundingClientRect().top + window.pageYOffset - offset - 40;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+
+    // Delegated click for [data-scroll] and .btn[data-scroll-to]
+    document.addEventListener('click', function(e){
+      const t = e.target.closest('[data-scroll]');
+      const t2 = e.target.closest('[data-scroll-to]');
+      if(t){
+        e.preventDefault();
+        const href = t.getAttribute('href');
+        if(!href) return;
+        const id = href.split('#')[1];
+        const target = document.getElementById(id);
+        if(target){ smoothScrollTo(target); closeMenu(); }
+      } else if(t2){
+        e.preventDefault();
+        const targetSelector = t2.getAttribute('data-scroll-to');
+        if(targetSelector){
+          const target = document.querySelector(targetSelector);
+          if(target){ smoothScrollTo(target); }
+        }
+      }
+    });
+  })();
+
+  // 3-dot menu open/close
+  (function(){
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDropdown = document.getElementById('menuDropdown');
+    function toggleMenu(e){
+      menuDropdown.classList.toggle('show');
+    }
+    function closeMenu(){
+      menuDropdown.classList.remove('show');
+    }
+    // expose closeMenu to other closures
+    window.closeMenu = closeMenu;
+
+    menuToggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      toggleMenu();
+    });
+
+    // close when click outside
+    document.addEventListener('click', function(e){
+      if(!menuDropdown.contains(e.target) && e.target !== menuToggle){
+        closeMenu();
+      }
+    });
+
+    // allow keyboard close (Esc)
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeMenu();
+    });
+  })();
+
+  // Typing effect for the small typed phrase in hero
+  (function(){
+    const typingEl = document.getElementById('typing');
+    if(!typingEl) return;
+    const full = typingEl.textContent.trim();
+    typingEl.textContent = '';
+    let i = 0;
+    function typeChar(){
+      if(i < full.length){
+        typingEl.textContent += full[i++];
+        setTimeout(typeChar, 36); // speed
+      } else {
+        // hold and then remove caret border
+        typingEl.style.borderRight = '0';
+      }
+    }
+    setTimeout(typeChar, 500);
+  })();
+
+  // Skill bars full (100%) animation on intersection (once)
+  (function(){
+    const bars = document.querySelectorAll('.skill-progress');
+    bars.forEach(b => b.style.width = '0%'); // ensure start
+
+    const onIntersect = (entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const bar = entry.target;
+          const val = bar.getAttribute('data-val') || '100';
+          // animate to specified percent (we set all to 100)
+          setTimeout(()=> {
+            bar.style.width = val + '%';
+          }, 120);
+          observer.unobserve(bar);
+        }
+      });
+    };
+
+    const obs = new IntersectionObserver(onIntersect, {threshold: 0.25});
+    bars.forEach(b => obs.observe(b));
+  })();
+
+  // Contact form handling: create mailto link and open email client
+  function handleSend(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(!name || !email || !message){
+      alert('Please fill all fields before sending.');
+      return false;
+    }
+
+    // Encode mailto
+    const yourEmail = 'temuclassic986@gmail.com'; // <-- CHANGE THIS to your real email
+    const subject = encodeURIComponent('Website contact from ' + name);
+    // include email for reply
+    const bodyText = `From: ${name} <${email}>%0D%0A%0D%0A` + encodeURIComponent(message);
+    const mailto = `mailto:${yourEmail}?subject=${subject}&body=${bodyText}`;
+
+    // show toast and open mailto
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(()=> toast.style.display = 'none', 4200);
+
+    // Open mailto (this will open default mail client)
+    window.location.href = mailto;
+
+    // fallback: copy email to clipboard after short delay (for browsers that block)
+    setTimeout(() => {
+      try {
+        navigator.clipboard && navigator.clipboard.writeText(yourEmail);
+      } catch (err) {
+        // ignore
+      }
+    }, 1000);
+
+    return false;
+  }
+
+  // Update mailto link button target (so user can quickly open)
+  (function(){
+    const mailtoLink = document.getElementById('mailtoLink');
+    if(!mailtoLink) return;
+    const yourEmail = 'temuclassic986@gmail.com'; // <-- change this email
+    mailtoLink.setAttribute('href', 'mailto:' + yourEmail);
+  })();
+
+  // Accessibility: make menu keyboard-focusable links
+  (function(){
+    const links = document.querySelectorAll('.menu-dropdown a');
+    links.forEach(a => {
+      a.addEventListener('click', function(){
+        // when clicking a menu item, smooth scroll handled by data-scroll above
+        window.setTimeout(()=> closeMenu(), 150);
+      });
+    });
+  })();
+
+  </script>
+</body>
+</html>
